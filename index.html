@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ten Atmospheres — a background animation gallery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#f4f4f2;
+    --dim: rgba(244,244,242,0.62);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html,body{
+    height:100%;
+    font-family:'Space Grotesk',sans-serif;
+    background:#000;
+    color:var(--ink);
+    overflow:hidden;
+  }
+  #scroller{
+    height:100vh;
+    width:100vw;
+    overflow-y:scroll;
+    scroll-snap-type:y mandatory;
+    scroll-behavior:smooth;
+  }
+  #scroller::-webkit-scrollbar{ display:none; }
+
+  .page{
+    position:relative;
+    height:100vh;
+    width:100vw;
+    scroll-snap-align:start;
+    display:flex;
+    align-items:flex-end;
+    overflow:hidden;
+    background:#000;
+  }
+  .page canvas{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    display:block;
+  }
+  .page .bgdiv{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+  }
+
+  .page-content{
+    position:relative;
+    z-index:5;
+    padding: 0 6vw 8vh 6vw;
+    max-width:720px;
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.78rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--dim);
+    display:flex;
+    gap:0.9em;
+    align-items:center;
+    margin-bottom:0.9em;
+  }
+  .eyebrow .idx{ color:var(--ink); }
+  .eyebrow .rule{ width:34px; height:1px; background:currentColor; opacity:0.5; }
+  h1{
+    font-size:clamp(2.2rem, 5.4vw, 4.4rem);
+    font-weight:600;
+    line-height:1.02;
+    letter-spacing:-0.01em;
+    margin-bottom:0.5em;
+  }
+  p.desc{
+    font-size:clamp(0.95rem,1.2vw,1.08rem);
+    line-height:1.55;
+    color:var(--dim);
+    max-width:52ch;
+    font-weight:400;
+  }
+  .tech{
+    margin-top:1.4em;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.72rem;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--dim);
+    opacity:0.75;
+  }
+
+  /* nav dots */
+  #dots{
+    position:fixed;
+    right:22px;
+    top:50%;
+    transform:translateY(-50%);
+    z-index:50;
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+  }
+  #dots button{
+    width:8px;
+    height:8px;
+    border-radius:50%;
+    border:1px solid rgba(244,244,242,0.55);
+    background:transparent;
+    cursor:pointer;
+    padding:0;
+    transition:all .25s ease;
+  }
+  #dots button.active{
+    background:var(--ink);
+    transform:scale(1.35);
+  }
+
+  /* arrows */
+  #arrows{
+    position:fixed;
+    left:50%;
+    bottom:22px;
+    transform:translateX(-50%);
+    z-index:50;
+    display:flex;
+    gap:14px;
+    align-items:center;
+    font-family:'IBM Plex Mono',monospace;
+  }
+  #arrows button{
+    width:38px;
+    height:38px;
+    border-radius:50%;
+    border:1px solid rgba(244,244,242,0.4);
+    background:rgba(0,0,0,0.25);
+    backdrop-filter:blur(6px);
+    color:var(--ink);
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:1.1rem;
+    transition:border-color .2s, background .2s;
+  }
+  #arrows button:hover{ border-color:rgba(244,244,242,0.9); background:rgba(0,0,0,0.45); }
+  #arrows .count{ font-size:0.75rem; color:var(--dim); letter-spacing:0.06em; }
+
+  #topmask{
+    position:fixed; top:0; left:0; right:0; height:14vh; z-index:40; pointer-events:none;
+    background:linear-gradient(to bottom, rgba(0,0,0,0.35), transparent);
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:0.001ms !important; animation-iteration-count:1 !important; }
+  }
+
+  @media (max-width:640px){
+    #dots{ right:12px; gap:9px; }
+    .page-content{ padding:0 6vw 10vh 6vw; }
+  }
+</style>
+</head>
+<body>
+
+<div id="topmask"></div>
+<div id="dots"></div>
+<div id="arrows">
+  <button id="prevBtn" aria-label="Previous">↑</button>
+  <span class="count"><span id="curNum">01</span> / 10</span>
+  <button id="nextBtn" aria-label="Next">↓</button>
+</div>
+
+<div id="scroller">
+
+  <!-- 01 : STARFIELD WARP -->
+  <section class="page" data-title="Starfield Warp">
+    <canvas id="c1"></canvas>
+    <div class="page-content">
+      <div class="eyebrow"><span class="idx">01</span><span class="rule"></span>Deep Space</div>
+      <h1>Starfield Warp</h1>
+      <p class="desc">Thousands of points streak outward from a vanishing point, each one accelerating with distance to fake the feeling of travelling faster than light.</p>
+      <div class="tech">canvas 2d · radial motion</div>
+    </div>
+  </section>
+
+  <!-- 02 : SYNTHWAVE GRID -->
+  <section class="page" data-title="Synthwave Horizon">
+    <canvas id="c2"></canvas>
+    <div class="page-content">
+      <div class="eyebrow"><span class="idx">02</span><span class="rule"></span>Retrowave</div>
+      <h1>Synthwave Horizon</h1>
+      <p class="desc">A perspective grid scrolls endlessly toward a glowing sun, chasing the outrun aesthetic of dashboards and album covers from an imagined 1987.</p>
+      <div class="tech">canvas 2d · perspective grid</div>
+    </div>
+  </section>
+
+  <!-- 03 : PARTICLE CONSTELLATION -->
+  <section class="page" data-title="Constellation Network">
+    <canvas id="c3"></canvas>
+    <div class="page-content">
+      <div class="eyebrow"><span class="idx">03</span><span class="rule"></span>Signal</div>
+      <h1>Constellation Network</h1>
+      <p class="desc">Drifting nodes quietly wire themselves together whenever they pass close enough, sketching a network that never stops rearranging itself.</p>
+      <div class="tech">canvas 2d · proximity graph</div>
+    </div>
+  </section>
+
+  <!-- 04 : MESH GRADIENT WAVES (CSS) -->
+  <section class="page" data-title="Mesh Tide">
+    <div class="bgdiv" id="c4"></div>
+    <div class="page-content">
+      <div class="eyebrow"><span class="idx">04</span><span class="rule"></span>Soft Field</div>
+      <h1>Mesh Tide</h1>
+      <p class="desc">Three oversized colour fields breathe in and out of each other at different tempos, blurred until the seams dissolve into one slow tide.</p>
+      <div class="tech">css · blurred gradients</div>
+    </div>
+  </section>
+
+  <!-- 05 : MATRIX RAIN -->
+  <section class="page" data-title="Code Rain">
+    <canvas id="c5"></canvas>
+    <div class="page-content">
+      <div class="eyebrow"><span class="idx">05</span><span class="rule"></span>Terminal</div>
+      <h1>Code Rain</h1>
+      <p class="desc">Columns of glyphs fall at their own pace and fade behind them, a small homage to the green-on-black cinema of hackers and mainframes.</p>
+      <div class="tech">canvas 2d · glyph columns</div>
+    </div>
+  </section>
+
+  <!-- 06 : FLOATING BUBBLES (CSS) -->
+  <section class="page" data-title="Rising Bubbles">
+    <div class="bgdiv" id="c6"></div>
+    <div class="page-content">
+      <div class="eyebrow"><span class="idx">06</span><span class="rule"></span>Buoyant</div>
+      <h1>Rising Bubbles</h1>
+      <p class="desc">Soft translucent spheres of varying size drift upward at their own speed and sway gently side to side, like light through water.</p>
+      <div class="tech">css · keyframe drift</div>
+    </div>
+  </section>
+
+  <!-- 07 : LOW-POLY TRIANGLES -->
+  <section class="page" data-title="Low-Poly Field">
+    <canvas id="c7"></canvas>
+    <div class="page-content">
+      <div class="eyebrow"><span class="idx">07</span><span class="rule"></span>Faceted</div>
+      <h1>Low-Poly Field</h1>
+      <p class="desc">A grid of triangles is jittered into place, each one cycling its own hue slowly out of phase with its neighbours to keep the whole field alive.</p>
+      <div class="tech">canvas 2d · triangulated grid</div>
+    </div>
+  </section>
+
+  <!-- 08 : AURORA (CSS) -->
+  <section class="page" data-title="Aurora">
+    <div class="bgdiv" id="c8"></div>
+    <div class="page-content">
+      <div class="eyebrow"><span class="idx">08</span><span class="rule"></span>Atmosphere</div>
+      <h1>Aurora</h1>
+      <p class="desc">Ribbons of colour drift across a dark sky, stretched and blurred until they read as light rather than shape, the way real aurora barely holds its edges.</p>
+      <div class="tech">css · conic gradient bands</div>
+    </div>
+  </section>
+
+  <!-- 09 : SNOWFALL -->
+  <section class="page" data-title="Snowfall">
+    <canvas id="c9"></canvas>
+    <div class="page-content">
+      <div class="eyebrow"><span class="idx">09</span><span class="rule"></span>Quiet</div>
+      <h1>Snowfall</h1>
+      <p class="desc">Small particles fall unevenly and sway with an invisible wind, layered near and far to give the illusion of depth in the dark.</p>
+      <div class="tech">canvas 2d · layered particles</div>
+    </div>
+  </section>
+
+  <!-- 10 : LIQUID BLOBS (CSS + filter) -->
+  <section class="page" data-title="Liquid Bloom">
+    <div class="bgdiv" id="c10"></div>
+    <div class="page-content">
+      <div class="eyebrow"><span class="idx">10</span><span class="rule"></span>Organic</div>
+      <h1>Liquid Bloom</h1>
+      <p class="desc">Gradient blobs stretch, merge, and split apart under a gooey filter, closing the gallery the way it opened: with something that refuses to sit still.</p>
+      <div class="tech">css · goo filter morph</div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+/* ---------------- navigation ---------------- */
+const scroller = document.getElementById('scroller');
+const pages = Array.from(document.querySelectorAll('.page'));
+const dotsWrap = document.getElementById('dots');
+const curNum = document.getElementById('curNum');
+
+pages.forEach((p,i)=>{
+  const b = document.createElement('button');
+  b.setAttribute('aria-label','Go to '+p.dataset.title);
+  if(i===0) b.classList.add('active');
+  b.addEventListener('click', ()=> pages[i].scrollIntoView({behavior:'smooth'}));
+  dotsWrap.appendChild(b);
+});
+const dotButtons = Array.from(dotsWrap.children);
+
+let currentIndex = 0;
+function setActive(i){
+  currentIndex = i;
+  dotButtons.forEach((b,j)=>b.classList.toggle('active', j===i));
+  curNum.textContent = String(i+1).padStart(2,'0');
+}
+
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    const i = pages.indexOf(e.target);
+    if(e.isIntersecting && e.intersectionRatio > 0.6){
+      setActive(i);
+      e.target.dispatchEvent(new CustomEvent('page:enter'));
+    } else {
+      e.target.dispatchEvent(new CustomEvent('page:leave'));
+    }
+  });
+},{ root:scroller, threshold:[0,0.6,1] });
+pages.forEach(p=>io.observe(p));
+
+document.getElementById('nextBtn').addEventListener('click', ()=>{
+  const i = Math.min(currentIndex+1, pages.length-1);
+  pages[i].scrollIntoView({behavior:'smooth'});
+});
+document.getElementById('prevBtn').addEventListener('click', ()=>{
+  const i = Math.max(currentIndex-1, 0);
+  pages[i].scrollIntoView({behavior:'smooth'});
+});
+window.addEventListener('keydown', (e)=>{
+  if(['ArrowDown','PageDown',' '].includes(e.key)){ e.preventDefault(); document.getElementById('nextBtn').click(); }
+  if(['ArrowUp','PageUp'].includes(e.key)){ e.preventDefault(); document.getElementById('prevBtn').click(); }
+});
+
+/* ---------------- shared raf helper: only animate visible canvas ---------------- */
+function makeLoop(el, drawFn){
+  let running = false, raf = null;
+  function frame(t){ drawFn(t); raf = requestAnimationFrame(frame); }
+  el.addEventListener('page:enter', ()=>{ if(!running){ running=true; raf=requestAnimationFrame(frame);} });
+  el.addEventListener('page:leave', ()=>{ running=false; cancelAnimationFrame(raf); });
+}
+function fitCanvas(c){
+  const dpr = Math.min(window.devicePixelRatio||1, 2);
+  const resize = ()=>{
+    c.width = c.parentElement.clientWidth * dpr;
+    c.height = c.parentElement.clientHeight * dpr;
+    c.style.width = c.parentElement.clientWidth+'px';
+    c.style.height = c.parentElement.clientHeight+'px';
+  };
+  resize();
+  window.addEventListener('resize', resize);
+  return dpr;
+}
+
+/* ================= 01 STARFIELD WARP ================= */
+(function(){
+  const c = document.getElementById('c1'); const ctx = c.getContext('2d');
+  const dpr = fitCanvas(c);
+  let stars = [];
+  function reset(){
+    stars = [];
+    const n = 420;
+    for(let i=0;i<n;i++){
+      stars.push({ x:(Math.random()-0.5)*c.width, y:(Math.random()-0.5)*c.height, z: Math.random()*c.width });
+    }
+  }
+  reset();
+  window.addEventListener('resize', reset);
+  makeLoop(c.parentElement, ()=>{
+    ctx.fillStyle = 'rgba(2,2,10,0.35)';
+    ctx.fillRect(0,0,c.width,c.height);
+    const cx = c.width/2, cy = c.height/2;
+    ctx.save();
+    ctx.translate(cx,cy);
+    for(const s of stars){
+      s.z -= c.width*0.012;
+      if(s.z <= 1){ s.z = c.width; s.x=(Math.random()-0.5)*c.width; s.y=(Math.random()-0.5)*c.height; }
+      const k = 128 / s.z;
+      const x = s.x * k, y = s.y * k;
+      const px = s.x * (128/(s.z+ c.width*0.012)), py = s.y * (128/(s.z+c.width*0.012));
+      const size = Math.max(0.4, (1 - s.z/c.width) * 2.6);
+      const alpha = Math.min(1, (1 - s.z/c.width) * 1.6);
+      ctx.strokeStyle = `rgba(200,220,255,${alpha})`;
+      ctx.lineWidth = size;
+      ctx.beginPath();
+      ctx.moveTo(px, py);
+      ctx.lineTo(x, y);
+      ctx.stroke();
+    }
+    ctx.restore();
+  });
+})();
+
+/* ================= 02 SYNTHWAVE GRID ================= */
+(function(){
+  const c = document.getElementById('c2'); const ctx = c.getContext('2d');
+  fitCanvas(c);
+  let t0 = 0;
+  makeLoop(c.parentElement, (t)=>{
+    const w=c.width,h=c.height;
+    const horizon = h*0.42;
+    // sky gradient
+    let g = ctx.createLinearGradient(0,0,0,horizon);
+    g.addColorStop(0,'#1a0b2e');
+    g.addColorStop(1,'#5b1a52');
+    ctx.fillStyle=g; ctx.fillRect(0,0,w,horizon);
+    // sun
+    const sunR = w*0.16;
+    const sg = ctx.createLinearGradient(0, horizon-sunR*1.2, 0, horizon);
+    sg.addColorStop(0,'#ffd35c');
+    sg.addColorStop(0.5,'#ff7a59');
+    sg.addColorStop(1,'#ff2e63');
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(w/2, horizon, sunR, Math.PI, 0);
+    ctx.clip();
+    ctx.fillStyle = sg;
+    ctx.fillRect(w/2-sunR, horizon-sunR*1.2, sunR*2, sunR*1.2);
+    ctx.fillStyle = '#1a0b2e';
+    for(let i=0;i<6;i++){
+      ctx.fillRect(w/2-sunR, horizon-sunR*1.2 + i*(sunR*1.2)/7 + 8, sunR*2, 6);
+    }
+    ctx.restore();
+    // ground
+    ctx.fillStyle = '#0d0614';
+    ctx.fillRect(0,horizon,w,h-horizon);
+    // grid
+    const speed = (t*0.00009) % 1;
+    ctx.strokeStyle = 'rgba(255,60,140,0.65)';
+    ctx.lineWidth = 1.4;
+    const lines = 16;
+    for(let i=0;i<lines;i++){
+      const frac = (i + speed) / lines;
+      const y = horizon + Math.pow(frac,2.2) * (h-horizon);
+      ctx.globalAlpha = 1-frac*0.6;
+      ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(w,y); ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+    const verticals = 20;
+    for(let i=-verticals; i<=verticals; i++){
+      const xTop = w/2 + i*(w/verticals)*0.06;
+      const xBot = w/2 + i*(w/verticals)*1.6;
+      ctx.beginPath();
+      ctx.moveTo(xTop, horizon);
+      ctx.lineTo(xBot, h);
+      ctx.strokeStyle = 'rgba(90,220,255,0.35)';
+      ctx.stroke();
+    }
+  });
+})();
+
+/* ================= 03 PARTICLE CONSTELLATION ================= */
+(function(){
+  const c = document.getElementById('c3'); const ctx = c.getContext('2d');
+  fitCanvas(c);
+  let pts = [];
+  function reset(){
+    pts = [];
+    const n = Math.floor((c.width*c.height)/26000);
+    for(let i=0;i<n;i++){
+      pts.push({ x:Math.random()*c.width, y:Math.random()*c.height, vx:(Math.random()-0.5)*0.35, vy:(Math.random()-0.5)*0.35 });
+    }
+  }
+  reset();
+  window.addEventListener('resize', reset);
+  makeLoop(c.parentElement, ()=>{
+    ctx.fillStyle = '#04070f';
+    ctx.fillRect(0,0,c.width,c.height);
+    const linkDist = c.width*0.09;
+    for(const p of pts){
+      p.x+=p.vx; p.y+=p.vy;
+      if(p.x<0||p.x>c.width) p.vx*=-1;
+      if(p.y<0||p.y>c.height) p.vy*=-1;
+    }
+    for(let i=0;i<pts.length;i++){
+      for(let j=i+1;j<pts.length;j++){
+        const dx=pts[i].x-pts[j].x, dy=pts[i].y-pts[j].y;
+        const d = Math.hypot(dx,dy);
+        if(d<linkDist){
+          ctx.strokeStyle = `rgba(120,180,255,${(1-d/linkDist)*0.5})`;
+          ctx.lineWidth=1;
+          ctx.beginPath(); ctx.moveTo(pts[i].x,pts[i].y); ctx.lineTo(pts[j].x,pts[j].y); ctx.stroke();
+        }
+      }
+    }
+    for(const p of pts){
+      ctx.beginPath();
+      ctx.arc(p.x,p.y,2.2,0,Math.PI*2);
+      ctx.fillStyle='rgba(180,210,255,0.9)';
+      ctx.fill();
+    }
+  });
+})();
+
+/* ================= 04 MESH TIDE (css) ================= */
+(function(){
+  const el = document.getElementById('c4');
+  el.style.background = '#0b0f14';
+  el.style.overflow='hidden';
+  const blobDefs = [
+    {c:'#ff8a5c', size:'60vw', top:'-10%', left:'-10%', dur:'22s'},
+    {c:'#7c5cff', size:'55vw', top:'20%', left:'50%', dur:'26s'},
+    {c:'#38d1c4', size:'50vw', top:'50%', left:'5%', dur:'19s'},
+  ];
+  blobDefs.forEach((b,i)=>{
+    const d = document.createElement('div');
+    d.style.position='absolute';
+    d.style.width=b.size; d.style.height=b.size;
+    d.style.top=b.top; d.style.left=b.left;
+    d.style.background = b.c;
+    d.style.filter='blur(70px)';
+    d.style.opacity='0.55';
+    d.style.borderRadius='50%';
+    d.style.mixBlendMode='screen';
+    d.style.animation = `meshMove${i} ${b.dur} ease-in-out infinite`;
+    el.appendChild(d);
+    const style = document.createElement('style');
+    style.textContent = `
+      @keyframes meshMove${i}{
+        0%,100%{ transform:translate(0,0) scale(1); }
+        33%{ transform:translate(${10+i*4}%, ${-8-i*3}%) scale(${1.15+i*0.05}); }
+        66%{ transform:translate(${-8-i*3}%, ${10+i*4}%) scale(${0.9-i*0.03}); }
+      }`;
+    document.head.appendChild(style);
+  });
+})();
+
+/* ================= 05 CODE RAIN ================= */
+(function(){
+  const c = document.getElementById('c5'); const ctx = c.getContext('2d');
+  fitCanvas(c);
+  const glyphs = 'アイウエオカキクケコサシスセソ01234567890{}<>/*+-=';
+  let cols, drops, fontSize=16;
+  function reset(){
+    cols = Math.floor(c.width/fontSize);
+    drops = new Array(cols).fill(0).map(()=>Math.random()*-40);
+  }
+  reset();
+  window.addEventListener('resize', reset);
+  makeLoop(c.parentElement, ()=>{
+    ctx.fillStyle='rgba(3,10,4,0.16)';
+    ctx.fillRect(0,0,c.width,c.height);
+    ctx.font = fontSize+'px monospace';
+    for(let i=0;i<cols;i++){
+      const ch = glyphs[Math.floor(Math.random()*glyphs.length)];
+      const y = drops[i]*fontSize;
+      ctx.fillStyle = Math.random()<0.05 ? '#d7ffe0' : 'rgba(70,230,120,0.85)';
+      ctx.fillText(ch, i*fontSize, y);
+      if(y>c.height && Math.random()>0.975) drops[i]=0;
+      drops[i]++;
+    }
+  });
+})();
+
+/* ================= 06 RISING BUBBLES (css) ================= */
+(function(){
+  const el = document.getElementById('c6');
+  el.style.background = 'linear-gradient(180deg,#0e1a2b,#183048)';
+  el.style.overflow='hidden';
+  const n = 26;
+  const styleTag = document.createElement('style');
+  let css = '';
+  for(let i=0;i<n;i++){
+    const size = 14 + Math.random()*70;
+    const left = Math.random()*100;
+    const dur = 9 + Math.random()*14;
+    const delay = -Math.random()*20;
+    const drift = (Math.random()-0.5)*120;
+    const hue = 180 + Math.random()*80;
+    const b = document.createElement('div');
+    b.style.position='absolute';
+    b.style.bottom = '-15%';
+    b.style.left = left+'%';
+    b.style.width = size+'px';
+    b.style.height = size+'px';
+    b.style.borderRadius='50%';
+    b.style.background = `radial-gradient(circle at 32% 28%, hsla(${hue},90%,85%,0.85), hsla(${hue},80%,55%,0.18))`;
+    b.style.border = `1px solid hsla(${hue},90%,90%,0.35)`;
+    b.style.animation = `bubbleRise${i} ${dur}s ${delay}s ease-in infinite`;
+    el.appendChild(b);
+    css += `@keyframes bubbleRise${i}{
+      0%{ transform:translate(0,0); opacity:0; }
+      8%{ opacity:0.9; }
+      100%{ transform:translate(${drift}px,-125vh); opacity:0; }
+    }`;
+  }
+  styleTag.textContent = css;
+  document.head.appendChild(styleTag);
+})();
+
+/* ================= 07 LOW-POLY FIELD ================= */
+(function(){
+  const c = document.getElementById('c7'); const ctx = c.getContext('2d');
+  fitCanvas(c);
+  let cells = [];
+  function reset(){
+    cells = [];
+    const size = c.width*0.055;
+    const cols = Math.ceil(c.width/size)+2;
+    const rows = Math.ceil(c.height/size)+2;
+    for(let r=0;r<rows;r++){
+      for(let col=0; col<cols; col++){
+        const x = col*size + (r%2? size/2:0);
+        const y = r*size*0.86;
+        cells.push({
+          x: x + (Math.random()-0.5)*size*0.3,
+          y: y + (Math.random()-0.5)*size*0.3,
+          size,
+          hueOffset: Math.random()*360,
+          speed: 0.15+Math.random()*0.25,
+          up: Math.random()<0.5
+        });
+      }
+    }
+  }
+  reset();
+  window.addEventListener('resize', reset);
+  makeLoop(c.parentElement, (t)=>{
+    ctx.fillStyle='#05040a';
+    ctx.fillRect(0,0,c.width,c.height);
+    for(const cell of cells){
+      const hue = (cell.hueOffset + t*cell.speed*0.02) % 360;
+      const s = cell.size;
+      ctx.beginPath();
+      ctx.moveTo(cell.x, cell.y);
+      ctx.lineTo(cell.x+s, cell.y + (cell.up? -s*0.15 : s*0.15));
+      ctx.lineTo(cell.x + s*0.5, cell.y + s*0.8);
+      ctx.closePath();
+      ctx.fillStyle = `hsla(${hue},70%,55%,0.5)`;
+      ctx.fill();
+    }
+  });
+})();
+
+/* ================= 08 AURORA (css) ================= */
+(function(){
+  const el = document.getElementById('c8');
+  el.style.background = '#040711';
+  el.style.overflow='hidden';
+  el.style.position='absolute';
+  for(let i=0;i<3;i++){
+    const band = document.createElement('div');
+    band.style.position='absolute';
+    band.style.left='-20%';
+    band.style.right='-20%';
+    band.style.top = (10+i*22)+'%';
+    band.style.height = '46%';
+    band.style.background = i===0
+      ? 'linear-gradient(90deg, transparent, #33ffc7, #5cffb0, transparent)'
+      : i===1
+      ? 'linear-gradient(90deg, transparent, #7c5cff, #33d0ff, transparent)'
+      : 'linear-gradient(90deg, transparent, #ff5cf0, #7c5cff, transparent)';
+    band.style.filter='blur(40px)';
+    band.style.opacity='0.35';
+    band.style.mixBlendMode='screen';
+    band.style.borderRadius='50%';
+    band.style.animation = `auroraDrift${i} ${16+i*6}s ease-in-out infinite`;
+    el.appendChild(band);
+    const st = document.createElement('style');
+    st.textContent = `@keyframes auroraDrift${i}{
+      0%,100%{ transform:translateX(-6%) skewY(${-6+i*2}deg) scaleY(1); }
+      50%{ transform:translateX(6%) skewY(${6-i*2}deg) scaleY(1.3); }
+    }`;
+    document.head.appendChild(st);
+  }
+  // stars
+  for(let i=0;i<60;i++){
+    const s = document.createElement('div');
+    s.style.position='absolute';
+    s.style.width='2px'; s.style.height='2px';
+    s.style.background='#fff';
+    s.style.borderRadius='50%';
+    s.style.top = Math.random()*60+'%';
+    s.style.left = Math.random()*100+'%';
+    s.style.opacity = (0.3+Math.random()*0.6).toString();
+    el.appendChild(s);
+  }
+})();
+
+/* ================= 09 SNOWFALL ================= */
+(function(){
+  const c = document.getElementById('c9'); const ctx = c.getContext('2d');
+  fitCanvas(c);
+  let flakes = [];
+  function reset(){
+    flakes = [];
+    const n = 220;
+    for(let i=0;i<n;i++){
+      const layer = Math.random();
+      flakes.push({
+        x:Math.random()*c.width,
+        y:Math.random()*c.height,
+        r: 1 + layer*3.2,
+        speed: 0.4 + layer*1.8,
+        sway: Math.random()*2*Math.PI,
+        swaySpeed: 0.01+Math.random()*0.02,
+        alpha: 0.3+layer*0.6
+      });
+    }
+  }
+  reset();
+  window.addEventListener('resize', reset);
+  makeLoop(c.parentElement, ()=>{
+    ctx.fillStyle='rgba(4,8,16,1)';
+    ctx.fillRect(0,0,c.width,c.height);
+    for(const f of flakes){
+      f.y += f.speed;
+      f.sway += f.swaySpeed;
+      f.x += Math.sin(f.sway)*0.6;
+      if(f.y > c.height+5){ f.y=-5; f.x=Math.random()*c.width; }
+      ctx.beginPath();
+      ctx.arc(f.x,f.y,f.r,0,Math.PI*2);
+      ctx.fillStyle = `rgba(235,245,255,${f.alpha})`;
+      ctx.fill();
+    }
+  });
+})();
+
+/* ================= 10 LIQUID BLOOM (css + goo) ================= */
+(function(){
+  const el = document.getElementById('c10');
+  el.style.background = '#0a0612';
+  el.style.overflow='hidden';
+  el.style.filter = 'url(#goo)';
+
+  const svgNS = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(svgNS,'svg');
+  svg.setAttribute('width','0'); svg.setAttribute('height','0');
+  svg.innerHTML = `<filter id="goo"><feGaussianBlur in="SourceGraphic" stdDeviation="16" result="blur"/><feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -11" result="goo"/></filter>`;
+  document.body.appendChild(svg);
+
+  const colors = ['#ff5cf0','#7c5cff','#33d0ff','#ffb15c'];
+  const styleTag = document.createElement('style');
+  let css='';
+  for(let i=0;i<5;i++){
+    const size = 90 + Math.random()*160;
+    const top = Math.random()*70;
+    const left = Math.random()*80;
+    const dur = 12+Math.random()*10;
+    const blob = document.createElement('div');
+    blob.style.position='absolute';
+    blob.style.width=size+'px'; blob.style.height=size+'px';
+    blob.style.top=top+'%'; blob.style.left=left+'%';
+    blob.style.borderRadius='50%';
+    blob.style.background = colors[i%colors.length];
+    blob.style.opacity='0.85';
+    blob.style.animation = `bloomMove${i} ${dur}s ease-in-out infinite`;
+    el.appendChild(blob);
+    css += `@keyframes bloomMove${i}{
+      0%,100%{ transform:translate(0,0) scale(1); }
+      50%{ transform:translate(${(Math.random()-0.5)*220}px, ${(Math.random()-0.5)*220}px) scale(${0.7+Math.random()*0.8}); }
+    }`;
+  }
+  styleTag.textContent = css;
+  document.head.appendChild(styleTag);
+})();
+
+</script>
+</body>
+</html>
